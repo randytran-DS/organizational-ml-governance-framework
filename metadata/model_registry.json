@@ -1,0 +1,114 @@
+{
+  "models": [
+    {
+      "model_id": "v1.0.0_20260228_182256",
+      "algorithm": "XGBoost",
+      "training_date": "2026-02-28T18:22:56.110464",
+      "features": [
+        "amount",
+        "hour",
+        "customer_age"
+      ],
+      "metrics": {
+        "roc_auc": 0.85,
+        "f1": 0.8
+      },
+      "hyperparameters": {},
+      "feature_importance": {},
+      "status": "development",
+      "owner": "System",
+      "approver": null,
+      "approval_date": null,
+      "status_history": [
+        {
+          "status": "development",
+          "timestamp": "2026-02-28T18:22:56.110470",
+          "actor": "System"
+        }
+      ]
+    },
+    {
+      "model_id": "v1.0.0_20260228_182256",
+      "algorithm": "XGBoost",
+      "training_date": "2026-02-28T18:22:56.379143",
+      "features": [
+        "amount",
+        "hour",
+        "customer_age"
+      ],
+      "metrics": {
+        "roc_auc": 0.85,
+        "f1": 0.8
+      },
+      "hyperparameters": {},
+      "feature_importance": {},
+      "status": "development",
+      "owner": "System",
+      "approver": null,
+      "approval_date": null,
+      "status_history": [
+        {
+          "status": "development",
+          "timestamp": "2026-02-28T18:22:56.379151",
+          "actor": "System"
+        }
+      ]
+    },
+    {
+      "model_id": "v1.0.0_20260228_182611",
+      "algorithm": "XGBoost",
+      "training_date": "2026-02-28T18:26:11.076689",
+      "features": [
+        "amount",
+        "hour",
+        "customer_age"
+      ],
+      "metrics": {
+        "roc_auc": 0.85,
+        "f1": 0.8
+      },
+      "hyperparameters": {},
+      "feature_importance": {},
+      "status": "development",
+      "owner": "System",
+      "approver": null,
+      "approval_date": null,
+      "status_history": [
+        {
+          "status": "development",
+          "timestamp": "2026-02-28T18:26:11.076694",
+          "actor": "System"
+        }
+      ]
+    },
+    {
+      "model_id": "v1.0.0_20260228_182611",
+      "algorithm": "XGBoost",
+      "training_date": "2026-02-28T18:26:11.361890",
+      "features": [
+        "amount",
+        "hour",
+        "customer_age"
+      ],
+      "metrics": {
+        "roc_auc": 0.85,
+        "f1": 0.8
+      },
+      "hyperparameters": {},
+      "feature_importance": {},
+      "status": "development",
+      "owner": "System",
+      "approver": null,
+      "approval_date": null,
+      "status_history": [
+        {
+          "status": "development",
+          "timestamp": "2026-02-28T18:26:11.361897",
+          "actor": "System"
+        }
+      ]
+    }
+  ],
+  "current_production": null,
+  "last_updated": "2026-02-28T18:26:11.361905"
+}

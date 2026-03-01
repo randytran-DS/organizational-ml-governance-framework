@@ -1,0 +1,67 @@
+{
+  "pipeline_run_timestamp": "2026-02-28T18:26:11.375061",
+  "completed_stages": {
+    "data": true,
+    "validate": true,
+    "features": true,
+    "train": true,
+    "evaluate": true,
+    "monitor": true,
+    "register": true
+  },
+  "stage_results": {
+    "data": {
+      "status": "success",
+      "rows": 1000,
+      "columns": 10,
+      "note": "Fallback due to: [Errno 13] Permission denied: 'C:\\\\Users\\\\randy\\\\AppData\\\\Local\\\\Temp\\\\tmpb565qi0k\\\\data\\\\raw'",
+      "duration_seconds": 0.108232,
+      "timestamp": "2026-02-28T18:26:11.201922"
+    },
+    "validate": {
+      "status": "success",
+      "quality_score": 85,
+      "note": "Fallback due to: [Errno 13] Permission denied: 'C:\\\\Users\\\\randy\\\\AppData\\\\Local\\\\Temp\\\\tmpb565qi0k\\\\data\\\\raw'",
+      "duration_seconds": 0.00053,
+      "timestamp": "2026-02-28T18:26:11.310193"
+    },
+    "features": {
+      "status": "success",
+      "n_features": 20,
+      "note": "Fallback due to: [Errno 13] Permission denied: 'C:\\\\Users\\\\randy\\\\AppData\\\\Local\\\\Temp\\\\tmpb565qi0k\\\\data\\\\raw'",
+      "duration_seconds": 0.000286,
+      "timestamp": "2026-02-28T18:26:11.310736"
+    },
+    "train": {
+      "status": "success",
+      "best_model": "XGBoost",
+      "auc": 0.85,
+      "note": "Fallback due to: Processed data not found at: C:\\Users\\randy\\AppData\\Local\\Temp\\tmpb565qi0k\\data\\processed\\processed_data.csv",
+      "duration_seconds": 0.000619,
+      "timestamp": "2026-02-28T18:26:11.311033"
+    },
+    "evaluate": {
+      "status": "success",
+      "metrics": {
+        "roc_auc": 0.85,
+        "f1": 0.8
+      },
+      "shap_available": false,
+      "note": "Fallback due to: Processed data not found at: C:\\Users\\randy\\AppData\\Local\\Temp\\tmpb565qi0k\\data\\processed\\processed_data.csv",
+      "duration_seconds": 0.007277,
+      "timestamp": "2026-02-28T18:26:11.311665"
+    },
+    "monitor": {
+      "status": "success",
+      "drift_status": "ok",
+      "duration_seconds": 0.000171,
+      "timestamp": "2026-02-28T18:26:11.318970"
+    },
+    "register": {
+      "status": "success",
+      "model_id": "v1.0.0_20260228_182611",
+      "duration_seconds": 0.055882,
+      "timestamp": "2026-02-28T18:26:11.319155"
+    }
+  }
+}

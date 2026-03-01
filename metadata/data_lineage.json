@@ -1,0 +1,339 @@
+{
+  "versions": [
+    {
+      "ingestion_timestamp": "2026-02-28T14:49:57.920345",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmps0hvlhj_\\raw\\test.csv",
+      "data_hash": "2041225b8049a957",
+      "n_rows": 3,
+      "n_columns": 1,
+      "columns": [
+        "a"
+      ],
+      "dtypes": {
+        "a": "int64"
+      },
+      "memory_usage_mb": 0.000148773193359375,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T14:49:57.917896"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T14:49:57.926436",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmp22cq5f9n\\raw\\test.csv",
+      "data_hash": "65503947f602cba5",
+      "n_rows": 3,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "int64",
+        "b": "object"
+      },
+      "memory_usage_mb": 0.0002918243408203125,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T14:49:57.924171"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T14:49:57.944319",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmp_u51ljfz\\raw\\test.csv",
+      "data_hash": "3556523fe4eabfdf",
+      "n_rows": 100,
+      "n_columns": 10,
+      "columns": [
+        "transaction_id",
+        "amount",
+        "hour",
+        "customer_age",
+        "account_age_days",
+        "transaction_freq",
+        "distance_from_home",
+        "merchant_category",
+        "card_type",
+        "is_fraud"
+      ],
+      "dtypes": {
+        "transaction_id": "object",
+        "amount": "float64",
+        "hour": "int64",
+        "customer_age": "float64",
+        "account_age_days": "float64",
+        "transaction_freq": "float64",
+        "distance_from_home": "float64",
+        "merchant_category": "object",
+        "card_type": "object",
+        "is_fraud": "int64"
+      },
+      "memory_usage_mb": 0.02178668975830078,
+      "source": {
+        "source": "synthetic",
+        "generation_date": "2026-02-28T14:49:57.942067",
+        "n_samples": 100,
+        "fraud_rate": 0.01,
+        "random_state": 42
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T14:49:57.960207",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmp7b_z3wti\\raw\\test.csv",
+      "data_hash": "7eb70257593da06f",
+      "n_rows": 0,
+      "n_columns": 0,
+      "columns": [],
+      "dtypes": {},
+      "memory_usage_mb": 0.000125885009765625,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T14:49:57.958606"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T14:49:58.010179",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpi_ls6fi9\\raw\\test.csv",
+      "data_hash": "fb22dcf845275739",
+      "n_rows": 10000,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "float64",
+        "b": "float64"
+      },
+      "memory_usage_mb": 0.15271377563476562,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T14:49:57.973020"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:22:45.189930",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpet7e01uk\\raw\\test.csv",
+      "data_hash": "2041225b8049a957",
+      "n_rows": 3,
+      "n_columns": 1,
+      "columns": [
+        "a"
+      ],
+      "dtypes": {
+        "a": "int64"
+      },
+      "memory_usage_mb": 0.000148773193359375,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:22:45.177130"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:22:45.316832",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmph2l71zkx\\raw\\test.csv",
+      "data_hash": "65503947f602cba5",
+      "n_rows": 3,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "int64",
+        "b": "object"
+      },
+      "memory_usage_mb": 0.0002918243408203125,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:22:45.276052"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:22:45.399539",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpv0ft8zuj\\raw\\test.csv",
+      "data_hash": "3556523fe4eabfdf",
+      "n_rows": 100,
+      "n_columns": 10,
+      "columns": [
+        "transaction_id",
+        "amount",
+        "hour",
+        "customer_age",
+        "account_age_days",
+        "transaction_freq",
+        "distance_from_home",
+        "merchant_category",
+        "card_type",
+        "is_fraud"
+      ],
+      "dtypes": {
+        "transaction_id": "object",
+        "amount": "float64",
+        "hour": "int64",
+        "customer_age": "float64",
+        "account_age_days": "float64",
+        "transaction_freq": "float64",
+        "distance_from_home": "float64",
+        "merchant_category": "object",
+        "card_type": "object",
+        "is_fraud": "int64"
+      },
+      "memory_usage_mb": 0.02178668975830078,
+      "source": {
+        "source": "synthetic",
+        "generation_date": "2026-02-28T18:22:45.386794",
+        "n_samples": 100,
+        "fraud_rate": 0.01,
+        "random_state": 42
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:22:45.516450",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpmhv4g2zw\\raw\\test.csv",
+      "data_hash": "7eb70257593da06f",
+      "n_rows": 0,
+      "n_columns": 0,
+      "columns": [],
+      "dtypes": {},
+      "memory_usage_mb": 0.000125885009765625,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:22:45.502426"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:22:46.017084",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpzbl52g7i\\raw\\test.csv",
+      "data_hash": "fb22dcf845275739",
+      "n_rows": 10000,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "float64",
+        "b": "float64"
+      },
+      "memory_usage_mb": 0.15271377563476562,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:22:45.702714"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:26:04.541187",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpn9s05n2b\\raw\\test.csv",
+      "data_hash": "2041225b8049a957",
+      "n_rows": 3,
+      "n_columns": 1,
+      "columns": [
+        "a"
+      ],
+      "dtypes": {
+        "a": "int64"
+      },
+      "memory_usage_mb": 0.000148773193359375,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:26:04.520062"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:26:04.685239",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmpf5uhpv_8\\raw\\test.csv",
+      "data_hash": "65503947f602cba5",
+      "n_rows": 3,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "int64",
+        "b": "object"
+      },
+      "memory_usage_mb": 0.0002918243408203125,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:26:04.658808"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:26:04.763220",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmp92h1a9p4\\raw\\test.csv",
+      "data_hash": "3556523fe4eabfdf",
+      "n_rows": 100,
+      "n_columns": 10,
+      "columns": [
+        "transaction_id",
+        "amount",
+        "hour",
+        "customer_age",
+        "account_age_days",
+        "transaction_freq",
+        "distance_from_home",
+        "merchant_category",
+        "card_type",
+        "is_fraud"
+      ],
+      "dtypes": {
+        "transaction_id": "object",
+        "amount": "float64",
+        "hour": "int64",
+        "customer_age": "float64",
+        "account_age_days": "float64",
+        "transaction_freq": "float64",
+        "distance_from_home": "float64",
+        "merchant_category": "object",
+        "card_type": "object",
+        "is_fraud": "int64"
+      },
+      "memory_usage_mb": 0.02178668975830078,
+      "source": {
+        "source": "synthetic",
+        "generation_date": "2026-02-28T18:26:04.749548",
+        "n_samples": 100,
+        "fraud_rate": 0.01,
+        "random_state": 42
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:26:04.900419",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmp0omlpscm\\raw\\test.csv",
+      "data_hash": "7eb70257593da06f",
+      "n_rows": 0,
+      "n_columns": 0,
+      "columns": [],
+      "dtypes": {},
+      "memory_usage_mb": 0.000125885009765625,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:26:04.888348"
+      }
+    },
+    {
+      "ingestion_timestamp": "2026-02-28T18:26:05.179400",
+      "data_path": "C:\\Users\\randy\\AppData\\Local\\Temp\\tmppvktbaiz\\raw\\test.csv",
+      "data_hash": "fb22dcf845275739",
+      "n_rows": 10000,
+      "n_columns": 2,
+      "columns": [
+        "a",
+        "b"
+      ],
+      "dtypes": {
+        "a": "float64",
+        "b": "float64"
+      },
+      "memory_usage_mb": 0.15271377563476562,
+      "source": {
+        "source": "unknown",
+        "load_date": "2026-02-28T18:26:05.013661"
+      }
+    }
+  ],
+  "current_version": "fb22dcf845275739",
+  "last_updated": "2026-02-28T18:26:05.261972"
+}

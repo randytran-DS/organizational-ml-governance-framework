@@ -1,0 +1,260 @@
+# Organizational ML Governance Framework Configuration
+# =====================================================
+
+# Project metadata
+project:
+  name: "organizational-ml-governance-framework"
+  version: "1.0.0"
+  description: "Enterprise-grade ML governance framework with full lifecycle management"
+  owner: "Randy Tran"
+  organization: "Data Science Team"
+
+# Data configuration
+data:
+  # Dataset: Credit Card Fraud Detection (Kaggle/OpenML style)
+  dataset_name: "credit_card_fraud"
+  source: "openml"  # openml, local, s3, database
+  openml_id: 42475  # Credit Card Fraud dataset
+  
+  # Paths
+  raw_path: "data/raw/credit_card_fraud.csv"
+  processed_path: "data/processed/processed_data.csv"
+  train_path: "data/processed/train.csv"
+  test_path: "data/processed/test.csv"
+  
+  # Split configuration
+  test_size: 0.2
+  random_state: 42
+  stratify: true  # Stratified split for imbalanced data
+
+# Validation configuration
+validation:
+  # Schema enforcement
+  schema:
+    enforce_types: true
+    required_columns: []
+  
+  # Null threshold checks (percentage)
+  null_threshold:
+    warning: 0.05   # 5% nulls - warning
+    error: 0.20     # 20% nulls - error
+  
+  # Range checks for numeric features
+  range_checks:
+    enabled: true
+    zscore_threshold: 3.0  # Flag outliers beyond 3 std
+  
+  # Duplicate detection
+  duplicates:
+    check_subset: null  # null = check all columns, or list specific columns
+  
+  # Data Quality Score weights
+  quality_score_weights:
+    completeness: 0.40  # Missing values
+    validity: 0.30      # Type/range violations
+    consistency: 0.20   # Duplicates, contradictions
+    uniqueness: 0.10    # Duplicate records
+  
+  # Output
+  report_path: "metadata/validation_report.json"
+
+# Feature engineering configuration
+features:
+  # Numeric features
+  numeric:
+    imputation: "median"  # mean, median, mode, constant
+    scaling: "standard"   # standard, minmax, robust, none
+    handle_outliers: true
+    outlier_method: "iqr"  # iqr, zscore, isolation_forest
+  
+  # Categorical features
+  categorical:
+    imputation: "most_frequent"
+    encoding: "target"  # onehot, label, target, frequency
+    handle_unknown: "ignore"
+    min_frequency: 0.01  # Categories below 1% grouped as "rare"
+  
+  # Feature selection
+  selection:
+    enabled: true
+    method: "mutual_info"  # mutual_info, chi2, rf_importance
+    n_features: null  # null = select automatically
+  
+  # Output
+  feature_metadata_path: "metadata/feature_metadata.json"
+  feature_types_path: "metadata/feature_types.json"
+
+# Model training configuration
+training:
+  # Baseline model
+  baseline:
+    algorithm: "logistic_regression"
+    params:
+      max_iter: 1000
+      class_weight: "balanced"
+      random_state: 42
+  
+  # Primary model
+  primary:
+    algorithm: "xgboost"
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+      n_jobs: -1
+      eval_metric: "auc"
+  
+  # Alternative model for comparison
+  alternative:
+    algorithm: "random_forest"
+    params:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 5
+      class_weight: "balanced"
+      random_state: 42
+      n_jobs: -1
+  
+  # Cross-validation
+  cross_validation:
+    enabled: true
+    n_folds: 5
+    stratified: true
+    scoring: "roc_auc"
+  
+  # Imbalanced data handling
+  imbalance:
+    detect: true
+    threshold: 0.1  # If minority class < 10%
+    strategy: "scale_pos_weight"  # smote, scale_pos_weight, class_weight
+  
+  # Hyperparameter tuning
+  hyperparameter_tuning:
+    enabled: false
+    method: "grid"  # grid, random, optuna
+    n_trials: 50
+  
+  # Output
+  model_artifacts_path: "models/artifacts/"
+  model_registry_path: "metadata/model_registry.json"
+
+# Evaluation configuration
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "roc_auc"
+    - "average_precision"
+  
+  # Threshold optimization
+  threshold:
+    optimize: true
+    metric: "f1"  # Optimize threshold for this metric
+  
+  # Calibration
+  calibration:
+    enabled: true
+    method: "isotonic"  # isotonic, sigmoid
+  
+  # Explainability
+  explainability:
+    enabled: true
+    shap_samples: 1000  # Number of samples for SHAP
+    plot_features: 20   # Top features to plot
+  
+  # Output
+  evaluation_report_path: "metadata/evaluation_report.json"
+
+# Monitoring configuration
+monitoring:
+  # Drift detection
+  drift:
+    enabled: true
+    reference_data_path: "data/processed/train.csv"
+    
+    # Statistical tests
+    methods:
+      - "ks"      # Kolmogorov-Smirnov
+      - "psi"     # Population Stability Index
+      - "chi2"    # Chi-square for categorical
+    
+    # Thresholds
+    ks_threshold: 0.05   # p-value threshold
+    psi_threshold: 0.10  # PSI values: <0.1 good, 0.1-0.25 moderate, >0.25 severe
+    
+    # Alert configuration
+    alert_levels:
+      warning: 0.10
+      critical: 0.25
+  
+  # Performance monitoring
+  performance:
+    enabled: true
+    baseline_metrics_path: "metadata/evaluation_report.json"
+    
+    # Degradation thresholds
+    degradation_threshold:
+      warning: 0.05   # 5% degradation
+      critical: 0.10  # 10% degradation
+    
+    # Monitoring frequency
+    check_frequency: "daily"  # daily, weekly, monthly
+  
+  # Output
+  monitoring_report_path: "metadata/monitoring_report.json"
+  alerts_path: "metadata/alerts.json"
+
+# Model registry configuration
+registry:
+  # Model lifecycle stages
+  stages:
+    - "development"
+    - "staging"
+    - "validated"
+    - "production"
+    - "deprecated"
+  
+  # Approval workflow
+  approval:
+    required_for:
+      - "staging"
+      - "production"
+    approvers:
+      - "lead_data_scientist"
+      - "ml_engineer"
+  
+  # Versioning
+  versioning:
+    scheme: "semantic"  # semantic, timestamp
+    max_versions: 10    # Keep last N versions
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/pipeline.log"
+  max_size_mb: 10
+  backup_count: 5
+
+# Dashboard configuration
+dashboard:
+  title: "ML Governance Dashboard"
+  port: 8501
+  theme: "light"
+  
+  # Refresh intervals
+  auto_refresh: false
+  refresh_interval_seconds: 300
+
+# API configuration (optional)
+api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4

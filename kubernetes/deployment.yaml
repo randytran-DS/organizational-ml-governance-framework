@@ -1,0 +1,212 @@
+# ML Governance Framework - Kubernetes Deployment
+# Author: Randy Tran
+# Usage: kubectl apply -f kubernetes/
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ml-governance
+  labels:
+    app: ml-governance
+    environment: production
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ml-governance-config
+  namespace: ml-governance
+data:
+  LOG_LEVEL: "INFO"
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  METADATA_PATH: "/app/metadata"
+  MODELS_PATH: "/app/models/artifacts"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ml-governance-secrets
+  namespace: ml-governance
+type: Opaque
+stringData:
+  DATABASE_URL: "postgresql://mluser:mlpassword@postgres:5432/mlgovernance"
+  REDIS_URL: "redis://redis:6379/0"
+  SECRET_KEY: "your-secret-key-change-in-production"
+  API_KEY_SALT: "your-api-key-salt-change-in-production"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-governance-api
+  namespace: ml-governance
+  labels:
+    app: ml-governance
+    component: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ml-governance
+      component: api
+  template:
+    metadata:
+      labels:
+        app: ml-governance
+        component: api
+    spec:
+      containers:
+      - name: api
+        image: ml-governance:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        envFrom:
+        - configMapRef:
+            name: ml-governance-config
+        - secretRef:
+            name: ml-governance-secrets
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1000m"
+            memory: "2Gi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: models-storage
+          mountPath: /app/models/artifacts
+        - name: metadata-storage
+          mountPath: /app/metadata
+      volumes:
+      - name: models-storage
+        persistentVolumeClaim:
+          claimName: models-pvc
+      - name: metadata-storage
+        persistentVolumeClaim:
+          claimName: metadata-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-governance-monitoring
+  namespace: ml-governance
+  labels:
+    app: ml-governance
+    component: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ml-governance
+      component: monitoring
+  template:
+    metadata:
+      labels:
+        app: ml-governance
+        component: monitoring
+    spec:
+      containers:
+      - name: monitoring
+        image: ml-governance:latest
+        imagePullPolicy: IfNotPresent
+        command: ["python", "-m", "monitoring.daemon"]
+        envFrom:
+        - configMapRef:
+            name: ml-governance-config
+        - secretRef:
+            name: ml-governance-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "1Gi"
+        volumeMounts:
+        - name: models-storage
+          mountPath: /app/models/artifacts
+        - name: metadata-storage
+          mountPath: /app/metadata
+      volumes:
+      - name: models-storage
+        persistentVolumeClaim:
+          claimName: models-pvc
+      - name: metadata-storage
+        persistentVolumeClaim:
+          claimName: metadata-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ml-governance-api
+  namespace: ml-governance
+spec:
+  selector:
+    app: ml-governance
+    component: api
+  ports:
+  - port: 80
+    targetPort: 8000
+    name: http
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ml-governance-ingress
+  namespace: ml-governance
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: ml-governance.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ml-governance-api
+            port:
+              number: 80
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models-pvc
+  namespace: ml-governance
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: metadata-pvc
+  namespace: ml-governance
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard
