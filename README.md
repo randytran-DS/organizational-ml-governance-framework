@@ -2,7 +2,7 @@
 
 A comprehensive, enterprise-grade Machine Learning governance framework implementing full lifecycle management for ML models with data validation, feature engineering, model registry, and monitoring capabilities.
 
-> **📋 Project Status**: This is a portfolio project and is not actively maintained. See [NOT_MAINTAINED.md](NOT_MAINTAINED.md) for details.
+> ** Project Status**: This is a portfolio project and is not actively maintained. See [NOT_MAINTAINED.md](NOT_MAINTAINED.md) for details.
 
 **Author:** Randy Tran  
 **Version:** 1.0.0  
@@ -10,7 +10,7 @@ A comprehensive, enterprise-grade Machine Learning governance framework implemen
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [Overview](#overview)
 2. [Architecture](#architecture)
@@ -29,7 +29,7 @@ A comprehensive, enterprise-grade Machine Learning governance framework implemen
 
 ---
 
-## 🎯 Overview
+## Overview
 
 This framework demonstrates **ML Ops best practices** suitable for enterprise and government applications. It provides:
 
@@ -51,7 +51,7 @@ This framework demonstrates **ML Ops best practices** suitable for enterprise an
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -90,7 +90,7 @@ Raw Data → Validation (Quality Score) → Feature Engineering → Model Traini
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 organizational-ml-governance-framework/
@@ -149,7 +149,7 @@ organizational-ml-governance-framework/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -189,7 +189,7 @@ jupyter>=1.0.0
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### Run Full Pipeline
 
@@ -246,7 +246,7 @@ registry.register_model(
 
 ---
 
-## 📚 Module Documentation
+## Module Documentation
 
 ### 1. Data Ingestion (`ingestion/ingest.py`)
 
@@ -457,7 +457,7 @@ monitoring:
 
 ---
 
-## 🛡️ Governance Features
+## Governance Features
 
 ### Model Registry Entry Example
 
@@ -506,7 +506,7 @@ monitoring:
 
 ---
 
-## 🏢 Enterprise Use Case
+## Enterprise Use Case
 
 This framework is designed to meet enterprise and government ML governance requirements:
 
@@ -609,7 +609,7 @@ Interactive API documentation is available at:
 
 ---
 
-## 📊 Dashboard
+## Dashboard
 
 The `dashboards/quality_report.ipynb` notebook provides:
 
@@ -705,7 +705,7 @@ weights = MitigationStrategies.compute_sample_weights(
 
 ---
 
-## 📋 Model Cards
+## Model Cards
 
 Model cards provide standardized documentation for model transparency and regulatory compliance.
 
@@ -757,7 +757,7 @@ pytest tests/ -v --cov=. --cov-report=html
 
 ---
 
-## 📝 Makefile Commands
+## Makefile Commands
 
 | Command | Description |
 |---------|-------------|
@@ -780,7 +780,7 @@ MIT License - See LICENSE file for details.
 
 ---
 
-## 👤 Author
+## Author
 
 **Randy Tran**
 - ML Engineer / Data Scientist
@@ -788,7 +788,7 @@ MIT License - See LICENSE file for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 This framework incorporates best practices from:
 - Google's ML Test Score
@@ -798,7 +798,7 @@ This framework incorporates best practices from:
 
 ---
 
-## 🔐 Authentication & Authorization
+## Authentication & Authorization
 
 The framework includes a comprehensive authentication and authorization module (`auth/auth_handler.py`) with Role-Based Access Control (RBAC).
 
@@ -858,7 +858,7 @@ async def approve_model(
 
 ---
 
-## 👁️ Monitoring Daemon
+## Monitoring Daemon
 
 The persistent monitoring daemon (`monitoring/daemon.py`) provides continuous drift and performance monitoring with alerting.
 
@@ -926,7 +926,7 @@ monitoring:
 
 ---
 
-## 🐳 Docker Deployment
+## Docker Deployment
 
 The framework includes Docker support with multi-stage builds for production deployment.
 
@@ -980,7 +980,7 @@ docker-compose --profile monitoring --profile observability up -d
 
 ---
 
-## 🔄 CI/CD Pipeline
+## CI/CD Pipeline
 
 The framework includes a GitHub Actions CI/CD pipeline (`.github/workflows/ci.yml`).
 
